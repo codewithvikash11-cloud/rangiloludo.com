@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #FF1E1E;
+  --dark-red: #C1121F;
+  --gold: #FFB800;
+  --bg: #0B0B0B;
+  --card: #121212;
+}
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-[var(--bg)] text-gray-200 font-poppins;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1,h2,h3 { font-family: Poppins, ui-sans-serif, system-ui; }
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+.glow-gold { box-shadow: 0 6px 30px rgba(255,184,0,0.12), 0 0 12px rgba(255,184,0,0.06) inset; }
+.neon-border { border: 1px solid rgba(255,184,0,0.12); }
+
+.particle-canvas { position: absolute; inset: 0; z-index: 0; }
+
+.sticky-download {
+  position: fixed; z-index: 60; bottom: 18px; right: 18px;
+}
+
+.live-counter { font-variant-numeric: tabular-nums; }
+
