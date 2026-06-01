@@ -73,28 +73,49 @@ function StickyDownload({ onClick, version }){
 export default function App() {
   const [downloads, setDownloads] = useState(123456)
   const [showVersion, setShowVersion] = useState(false)
+  const [mobileMenu, setMobileMenu] = useState(false)
   useEffect(()=>{
     const t = setInterval(()=> setDownloads(d=>d+Math.floor(Math.random()*3)), 2500)
     return ()=> clearInterval(t)
   },[])
 
-    function handleDownload(){
-    // open provided app page / download link
-    const link = 'https://ai.studio/apps/d9b9b81d-9ed4-46d4-8136-f77d3c7629b5'
-    window.open(link, '_blank', 'noopener')
+  function handleDownload(){
+    // Direct APK download from GitHub releases
+    const link = 'https://github.com/codewithvikash11-cloud/vikash/releases/download/v1.0.0/app-release.apk'
+    const a = document.createElement('a')
+    a.href = link
+    a.download = 'Rangilo-Ludo-v1.0.0.apk'
+    document.body.appendChild(a)
+    a.click()
+    document.body.removeChild(a)
   }
 
   return (
     <div className="relative min-h-screen overflow-x-hidden text-white">
       <ParticleBackground />
-      <header className="relative z-20 max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+      <header className="relative z-20 max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
         <Logo />
-        <nav className="flex items-center gap-4">
+        <nav className="hidden md:flex items-center gap-4">
           <a href="#features" className="text-sm opacity-80">Features</a>
           <a href="#tournaments" className="text-sm opacity-80">Tournaments</a>
           <a href="#download" className="px-3 py-2 bg-[rgba(255,255,255,0.03)] rounded-md text-sm">Download</a>
         </nav>
+        <div className="md:hidden flex items-center gap-2">
+          <button onClick={()=>setMobileMenu(m=>!m)} aria-label="Toggle menu" className="p-2 rounded-md bg-[rgba(255,255,255,0.03)]">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="white" strokeWidth="2" strokeLinecap="round"/></svg>
+          </button>
+        </div>
       </header>
+
+      {mobileMenu && (
+        <div className="md:hidden z-30 fixed inset-0 bg-black/70 p-6" onClick={()=>setMobileMenu(false)}>
+          <div className="bg-[var(--card)] glass rounded-xl p-6 w-full max-w-sm" onClick={(e)=>e.stopPropagation()}>
+            <a href="#features" className="block py-2">Features</a>
+            <a href="#tournaments" className="block py-2">Tournaments</a>
+            <a href="#download" className="block py-2">Download</a>
+          </div>
+        </div>
+      )}
 
       <main className="relative z-20">
         <section className="min-h-[80vh] flex items-center" id="hero">
@@ -103,10 +124,10 @@ export default function App() {
               <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight">RANGILO LUDO</h1>
               <p className="text-xl opacity-90">Play tournaments · Create battles · Win rewards</p>
 
-              <div className="flex items-center gap-4">
-                <button onClick={handleDownload} className="px-6 py-3 rounded-2xl bg-gradient-to-r from-primary to-dark-red text-white shadow-2xl glass">Download APK</button>
-                <button className="px-5 py-3 rounded-2xl border border-[rgba(255,255,255,0.06)] text-sm">Join Tournament</button>
-                <button onClick={()=>setShowVersion(s=>!s)} className="px-3 py-2 text-xs bg-[rgba(255,255,255,0.02)] rounded">Show APK version</button>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <button onClick={handleDownload} className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-primary to-dark-red text-white shadow-2xl glass">Download APK</button>
+                <button className="w-full sm:w-auto px-5 py-3 rounded-2xl border border-[rgba(255,255,255,0.06)] text-sm">Join Tournament</button>
+                <button onClick={()=>setShowVersion(s=>!s)} className="w-full sm:w-auto px-3 py-2 text-xs bg-[rgba(255,255,255,0.02)] rounded">Show APK version</button>
               </div>
 
               <div className="mt-4 flex items-center gap-6">
@@ -157,11 +178,11 @@ export default function App() {
         <section id="tournaments" className="py-16 bg-[rgba(255,255,255,0.02)]">
           <div className="max-w-6xl mx-auto px-6">
             <h2 className="text-3xl font-bold mb-6">Live Tournaments</h2>
-            <div className="flex gap-4 overflow-x-auto pb-2">
+            <div className="flex gap-4 overflow-x-auto pb-2 h-snap">
               {[
                 ['Royal Clash Cup','₹19'],['Thunder Arena','₹29'],['Crown Battle League','₹49'],['Diamond Royale','₹79'],['Mega Victory Cup','₹99'],['Legends Tournament','₹149'],['Pro Master League','₹199'],['Elite Arena Cup','₹299'],['King Of Ludo','₹499'],['Grand Prize Showdown','₹999']
               ].map((it, idx)=> (
-                <div key={idx} className="min-w-[220px] p-4 glass rounded-xl neon-border">
+                <div key={idx} className="min-w-[220px] p-4 glass rounded-xl neon-border snap-item">
                   <div className="text-sm opacity-80">{it[0]}</div>
                   <div className="text-xl font-bold text-gold">{it[1]}</div>
                 </div>
@@ -173,9 +194,9 @@ export default function App() {
         <section id="screenshots" className="py-16">
           <div className="max-w-6xl mx-auto px-6">
             <h2 className="text-3xl font-bold mb-6">App Screenshots</h2>
-            <div className="flex gap-4 overflow-x-auto">
+            <div className="flex gap-4 overflow-x-auto h-snap">
               {['Home','Wallet','Tournament','Create table','Winner claim','Leaderboard'].map((s,i)=>(
-                <div key={i} className="w-48 h-96 rounded-2xl bg-gradient-to-b from-[#0f0f0f] to-[#151515] flex-shrink-0 glass p-4">
+                <div key={i} className="w-48 h-96 rounded-2xl bg-gradient-to-b from-[#0f0f0f] to-[#151515] flex-shrink-0 glass p-4 snap-item">
                   <div className="h-full bg-[rgba(255,255,255,0.03)] rounded-lg flex items-center justify-center">{s}</div>
                 </div>
               ))}
@@ -185,14 +206,14 @@ export default function App() {
 
         <section id="download" className="py-16">
           <div className="max-w-4xl mx-auto px-6">
-            <div className="p-8 glass rounded-2xl neon-border flex flex-col md:flex-row items-center gap-6">
+            <div className="p-6 glass rounded-2xl neon-border flex flex-col md:flex-row items-center gap-6">
               <div className="flex-1">
                 <h3 className="text-2xl font-bold">Download Rangilo Ludo</h3>
                 <div className="mt-2 text-sm opacity-80">v1.0.0 · Updated 26 May 2026 · Android 7.0+</div>
                 <div className="mt-4 flex gap-3">
-                  <button onClick={handleDownload} className="px-6 py-3 rounded-xl bg-gradient-to-r from-primary to-dark-red">Download APK</button>
-                  <a href="#install" className="px-4 py-3 rounded-xl border">Install Guide</a>
-                  <a href="https://t.me/rangiloludo" className="px-4 py-3 rounded-xl bg-[#2A9BF0]">Telegram</a>
+                  <button onClick={handleDownload} className="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-primary to-dark-red">Download APK</button>
+                  <a href="#install" className="hidden sm:inline-block px-4 py-3 rounded-xl border">Install Guide</a>
+                  <a href="https://t.me/rangiloludo" className="w-full sm:w-auto px-4 py-3 rounded-xl bg-[#2A9BF0] text-center">Telegram</a>
                 </div>
               </div>
               <div className="w-40 flex-shrink-0">
@@ -249,7 +270,20 @@ export default function App() {
         </footer>
       </main>
 
-      <StickyDownload onClick={handleDownload} version={'v1.0.0'} />
+      <div className="hidden md:block">
+        <StickyDownload onClick={handleDownload} version={'v1.0.0'} />
+      </div>
+      <div className="sticky-download-mobile md:hidden">
+        <div className="max-w-6xl mx-auto px-4 flex items-center gap-3">
+          <div className="flex-1">
+            <div className="text-sm opacity-80">v1.0.0 • 45 MB</div>
+            <div className="font-semibold">Rangilo Ludo</div>
+          </div>
+          <div>
+            <button onClick={handleDownload} className="px-4 py-3 rounded-xl bg-gradient-to-r from-primary to-dark-red text-white">Download</button>
+          </div>
+        </div>
+      </div>
     </div>
   )
 }

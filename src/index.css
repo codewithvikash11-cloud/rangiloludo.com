@@ -31,11 +31,22 @@
 .glow-gold { box-shadow: 0 6px 30px rgba(255,184,0,0.12), 0 0 12px rgba(255,184,0,0.06) inset; }
 .neon-border { border: 1px solid rgba(255,184,0,0.12); }
 
-.particle-canvas { position: absolute; inset: 0; z-index: 0; }
+.particle-canvas { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 
 .sticky-download {
   position: fixed; z-index: 60; bottom: 18px; right: 18px;
 }
+
+/* Mobile sticky download bar */
+.sticky-download-mobile {
+  position: fixed; z-index: 70; left: 0; right: 0; bottom: 0;
+  padding: 12px; background: linear-gradient(90deg, rgba(17,17,17,0.9), rgba(10,10,10,0.9));
+  border-top: 1px solid rgba(255,255,255,0.03);
+}
+
+/* Improve scroll snapping for horizontal lists */
+.h-snap { scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+.snap-item { scroll-snap-align: start; }
 
 .live-counter { font-variant-numeric: tabular-nums; }
 
