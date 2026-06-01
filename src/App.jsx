@@ -44,12 +44,7 @@ function ParticleBackground() {
 function Logo() {
   return (
     <div className="flex items-center gap-3">
-      <div className="w-14 h-14 rounded-full bg-gradient-to-br from-primary to-dark-red flex items-center justify-center shadow-lg glow-gold">
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 2L15 8H9L12 2Z" fill="#FFD27A" />
-          <circle cx="12" cy="14" r="6" fill="#FF1E1E" />
-        </svg>
-      </div>
+      <img src="/logo.svg" alt="Rangilo Ludo" className="w-14 h-14 drop-shadow-lg" />
       <div>
         <div className="text-2xl font-bold tracking-wider">RANGILO LUDO</div>
         <div className="text-xs text-gold">Play • Win • Rule</div>

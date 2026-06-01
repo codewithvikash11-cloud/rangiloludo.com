@@ -1,0 +1,74 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gradRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF1E1E;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#C1121F;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="gradGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFB800;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFD027;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="95" fill="url(#gradRed)" opacity="0.1"/>
+  
+  <!-- Dice 1 (top-left) -->
+  <g transform="translate(45, 55)" filter="url(#shadow)">
+    <rect x="0" y="0" width="35" height="35" rx="3" fill="url(#gradRed)" stroke="#FFB800" stroke-width="1.5"/>
+    <circle cx="17.5" cy="17.5" r="4" fill="#FFB800" opacity="0.9"/>
+  </g>
+
+  <!-- Dice 2 (top-right) -->
+  <g transform="translate(120, 55)" filter="url(#shadow)">
+    <rect x="0" y="0" width="35" height="35" rx="3" fill="url(#gradRed)" stroke="#FFB800" stroke-width="1.5"/>
+    <circle cx="10" cy="10" r="3" fill="#FFB800" opacity="0.9"/>
+    <circle cx="25" cy="25" r="3" fill="#FFB800" opacity="0.9"/>
+  </g>
+
+  <!-- Dice 3 (bottom-left) -->
+  <g transform="translate(45, 130)" filter="url(#shadow)">
+    <rect x="0" y="0" width="35" height="35" rx="3" fill="url(#gradRed)" stroke="#FFB800" stroke-width="1.5"/>
+    <circle cx="10" cy="10" r="3" fill="#FFB800" opacity="0.9"/>
+    <circle cx="17.5" cy="17.5" r="3" fill="#FFB800" opacity="0.9"/>
+    <circle cx="25" cy="25" r="3" fill="#FFB800" opacity="0.9"/>
+  </g>
+
+  <!-- Dice 4 (bottom-right) -->
+  <g transform="translate(120, 130)" filter="url(#shadow)">
+    <rect x="0" y="0" width="35" height="35" rx="3" fill="url(#gradRed)" stroke="#FFB800" stroke-width="1.5"/>
+    <circle cx="10" cy="10" r="3" fill="#FFB800" opacity="0.9"/>
+    <circle cx="25" cy="10" r="3" fill="#FFB800" opacity="0.9"/>
+    <circle cx="10" cy="25" r="3" fill="#FFB800" opacity="0.9"/>
+    <circle cx="25" cy="25" r="3" fill="#FFB800" opacity="0.9"/>
+  </g>
+
+  <!-- Crown on top -->
+  <g transform="translate(100, 25)" filter="url(#glow)">
+    <!-- Crown base -->
+    <ellipse cx="0" cy="0" rx="20" ry="12" fill="url(#gradGold)" stroke="#FFD027" stroke-width="1"/>
+    
+    <!-- Crown peaks -->
+    <polygon points="0,-12 -8,-20 -3,-10 -12,-18 0,-8 12,-18 3,-10 8,-20" fill="url(#gradGold)" stroke="#FFD027" stroke-width="1"/>
+    
+    <!-- Center jewel -->
+    <circle cx="0" cy="2" r="3" fill="#FFD027" opacity="0.95"/>
+  </g>
+
+  <!-- Center glow circle -->
+  <circle cx="100" cy="100" r="50" fill="none" stroke="url(#gradGold)" stroke-width="2" opacity="0.3"/>
+  <circle cx="100" cy="100" r="48" fill="none" stroke="url(#gradRed)" stroke-width="1" opacity="0.2" stroke-dasharray="5,3"/>
+
+  <!-- Neon border glow -->
+  <circle cx="100" cy="100" r="95" fill="none" stroke="url(#gradGold)" stroke-width="2" opacity="0.4" filter="url(#glow)"/>
+</svg>
